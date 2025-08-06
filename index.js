@@ -1,17 +1,31 @@
-const express=require("express")
-const app=express()
+const express = require('express');
+const app = express();
+const PORT = 3000;
 
+// Middleware to parse JSON bodies (if needed in future)
+app.use(express.json());
 
-app.use((req,res,next)=>{
-    req.user="Guest";
-    next()
-})
-app.get("/welcome",(req,res)=>{
-    res.send(`<h1>Welcome, ${req.user}!</h1>`);
+// ✅ GET /orders
+app.get('/orders', (req, res) => {
+    res.send("Here is the list of all orders.");
+});
 
+// ✅ POST /orders
+app.post('/orders', (req, res) => {
+    res.send("A new order has been created.");
+});
 
-})
+// ✅ GET /users
+app.get('/users', (req, res) => {
+    res.send("Here is the list of all users.");
+});
 
-app.listen(3000,()=>{
-    console.log("Server is up and running on port 3000! Ready to handle requests.");
-})
+// ✅ POST /users
+app.post('/users', (req, res) => {
+    res.send("A new user has been added.");
+});
+
+// ✅ Start server
+app.listen(PORT, () => {
+    console.log(`Server is running on http://localhost:${PORT}`);
+});
