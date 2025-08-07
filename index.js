@@ -1,14 +1,28 @@
 const express = require("express");
 const app = express();
+const fs=require("fs")
+app.use((req,res,next)=>{
+    fs.appendFile("log.txt",`${req.method}request is made to ${req.url}\n`,()=>{
+        next();
 
+    });
+})
 
+app.get("/products",(req,res)=>{
+    res.send("here is the list of all prodcuts")
 
-app.get("/welcome/:username",(req,res)=>{
-    const username=req.params.username
-    const age=req.query.age
-    const height=req.query.height
-    res.send(`Hi ${username},welcome to the page
-        i know your age is ${age} and your height is ${height}`)
+})
+app.post("/products",(req,res)=>{
+    res.send("product is added to the list")
+
+})
+app.post("/categories",(req,res)=>{
+    res.send("category has been added to the llist")
+
+})
+app.get("/categories",(req,res)=>{
+    res.send("here is the list of all categories")
+
 })
 // Start the server
 app.listen(4000, () => {

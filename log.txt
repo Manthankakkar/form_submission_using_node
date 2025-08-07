@@ -1,0 +1,4 @@
+GET is made to /productsGET is made to /categoriesGETrequest is made to /products
+GETrequest is made to /products
+GETrequest is made to /products
+GETrequest is made to /categories
