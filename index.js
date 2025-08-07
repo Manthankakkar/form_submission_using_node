@@ -1,6 +1,7 @@
 const express = require("express");
 const app = express();
-const fs=require("fs")
+const fs=require("fs");
+const productrouter = require("./routes/products");
 app.use((req,res,next)=>{
     fs.appendFile("log.txt",`${req.method}request is made to ${req.url}\n`,()=>{
         next();
@@ -8,14 +9,7 @@ app.use((req,res,next)=>{
     });
 })
 
-app.get("/products",(req,res)=>{
-    res.send("here is the list of all prodcuts")
-
-})
-app.post("/products",(req,res)=>{
-    res.send("product is added to the list")
-
-})
+app.use("/products",productrouter)
 app.post("/categories",(req,res)=>{
     res.send("category has been added to the llist")
 
