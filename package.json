@@ -2,6 +2,14 @@
   "name": "node-with-express",
   "version": "1.0.0",
   "description": "",
+  "homepage": "https://github.com/Manthankakkar/form_submission_using_node#readme",
+  "bugs": {
+    "url": "https://github.com/Manthankakkar/form_submission_using_node/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Manthankakkar/form_submission_using_node.git"
+  },
   "license": "ISC",
   "author": "",
   "type": "commonjs",
