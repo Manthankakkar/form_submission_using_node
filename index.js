@@ -1,30 +1,15 @@
 const express = require("express");
 const app = express();
 
-// GET /products
-app.get("/products", (req, res) => {
-  res.send("Here is the list of all products.");
-});
-
-// POST /products
-app.post("/products", (req, res) => {
-  res.send("A new product has been added.");
-});
-
-// GET /categories
-app.get("/categories", (req, res) => {
-  res.send("Here is the list of all categories.");
-});
-
-// POST /categories
-app.post("/categories", (req, res) => {
-  res.send("A new category has been created.");
-});
-
-// Wildca
-// rd route for undefined paths
 
 
+app.get("/welcome/:username",(req,res)=>{
+    const username=req.params.username
+    const age=req.query.age
+    const height=req.query.height
+    res.send(`Hi ${username},welcome to the page
+        i know your age is ${age} and your height is ${height}`)
+})
 // Start the server
 app.listen(4000, () => {
   console.log("Server is running at port 4000");
