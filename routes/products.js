@@ -1,12 +1,12 @@
 const express=require("express")
-const productrouter=express.Router()
-productrouter.get("/",(req,res)=>{
-    res.send("here is the list of all prodcuts")
+const libraryrouter=express.Router()
+libraryrouter.get("/",(req,res)=>{
+    res.send("here is the list of all books")
 
 })
-productrouter.post("/",(req,res)=>{
-    res.send("here is the list of all prodcuts")
+libraryrouter.post("/",(req,res)=>{
+    res.send("book has been added")
 
 })
 
-module.exports=productrouter
+module.exports=libraryrouter
