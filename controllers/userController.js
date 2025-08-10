@@ -1,6 +1,6 @@
 const db = require("../db/connection");
-const { logOperation } = require("../utils/logger");
-const { handleError } = require("../utils/handleError");
+const { logOperation } = require("../utils/logger.js/index.js");
+const { handleError } = require("../utils/handleError.js");
 
 // Create user
 function createUser(req, res) {
